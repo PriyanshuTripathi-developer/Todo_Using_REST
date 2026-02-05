@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task API Viewer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f4f6f8;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #333;
+            color: white;
+        }
+        .completed {
+            color: green;
+            font-weight: bold;
+        }
+        .pending {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📋 Task List (From API)</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Priority</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody id="task-table-body">
+        <!-- Data will come here -->
+    </tbody>
+</table>
+
+<script>
+    fetch("http://127.0.0.1:8000/api/Tasks/")
+
+        .then(response => response.json())
+        .then(data => {
+            const tableBody = document.getElementById("task-table-body");
+            data.forEach(task => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${task.id}</td>
+                    <td>${task.title}</td>
+                    <td>${task.description || "-"}</td>
+                    <td>${task.priority}</td>
+                    <td>${task.due_date || "-"}</td>
+                    <td class="${task.is_completed ? 'completed' : 'pending'}">
+                        ${task.is_completed ? "Completed" : "Pending"}
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error("Error fetching tasks:", error);
+        });
+</script>
+</body>
+</html>
